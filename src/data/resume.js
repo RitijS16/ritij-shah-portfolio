@@ -6,6 +6,7 @@ export const person = {
   role: 'AI & full-stack developer',
   city: 'Mumbai',
   email: 'shahritij2004@gmail.com',
+  resume: 'Ritij-Shah-Resume.pdf', // in public/; linked from the top bar
   links: {
     linkedin: 'https://www.linkedin.com/in/ritij-shah',
     github: 'https://github.com/RitijS16',
@@ -29,13 +30,21 @@ export const sites = [
     id: 'gritfox',
     name: 'Grit Fox',
     kind: 'Branding studio',
-    url: 'https://gritfox-website.vercel.app/',
-    domain: 'gritfox-website.vercel.app',
+    url: 'https://www.gritfox.in/',
+    domain: 'gritfox.in',
     desc: 'Studio site with a showreel, 13 case studies and a hands-on playbook.',
     tags: ['React', 'Vite', 'Lenis'],
     frames: [['gritfox-0', 'Intro'], ['gritfox-1', 'Work'], ['gritfox-2', 'Playbook'], ['gritfox-3', 'Numbers']],
     mobile: 'gritfox-mobile',
   },
+]
+
+// More sites, listed as plain links under the two featured ones. Del Roz has two separate designs.
+export const moreSites = [
+  { id: 'delroz', name: 'Del Roz', kind: 'Café · Mumbai · design 1', url: 'https://delroz-website.vercel.app/', domain: 'delroz-website.vercel.app' },
+  { id: 'delroz-2', name: 'Del Roz', kind: 'Café · Mumbai · design 2', url: 'https://delroz-website-1.vercel.app/', domain: 'delroz-website-1.vercel.app' },
+  { id: '13e', name: '13 Degree East', kind: 'Identity presentation · Bangalore', url: 'https://13e-presentation.vercel.app/', domain: '13e-presentation.vercel.app' },
+  { id: 'adda38', name: 'ADDA 38', kind: 'Indian bistro · Brussels', url: 'https://adda38-website.vercel.app/', domain: 'adda38-website.vercel.app' },
 ]
 
 export const lstm = {

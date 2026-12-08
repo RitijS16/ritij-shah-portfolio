@@ -48,10 +48,10 @@ function EmiToy() {
       c.width = Math.round(w * dpr); c.height = Math.round(h * dpr)
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h)
       const n = rows.length, gap = n > 48 ? 0.5 : 1.5, bw = (w - gap * (n - 1)) / n, top = 8, bottom = h - 18
-      const ink3 = tok('--ink-3'), sig = tok('--signal'), ink2 = tok('--ink-2')
+      const ink4 = tok('--ink-4'), sig = tok('--signal'), ink2 = tok('--ink-2')
       rows.forEach(([pr, i], k) => {
         const x = k * (bw + gap), hp = ((bottom - top) * pr) / (pr + i), hi = ((bottom - top) * i) / (pr + i)
-        g.fillStyle = ink3; g.fillRect(x, bottom - hp, bw, hp)
+        g.fillStyle = ink4; g.fillRect(x, bottom - hp, bw, hp)
         g.fillStyle = sig; g.fillRect(x, bottom - hp - hi, bw, hi)
       })
       g.fillStyle = ink2; g.font = '400 11px "IBM Plex Mono", monospace'
@@ -73,7 +73,7 @@ function EmiToy() {
       </div>
       <div className="grid gap-3 content-start">
         <div className="flex flex-wrap gap-x-6 gap-y-2">
-          <div className="grid gap-1 [&_b]:text-signal"><span className="label">EMI / month</span><Tween value={emi} format={inr} /></div>
+          <div className="grid gap-1 [&_b]:text-signal-ink"><span className="label">EMI / month</span><Tween value={emi} format={inr} /></div>
           <div className="grid gap-1"><span className="label">Interest</span><Tween value={emi * ten - amt} format={inr} /></div>
         </div>
         <canvas ref={cv} className="w-full h-[110px] block" role="img" aria-label="Each month's EMI split into principal (grey) and interest (orange)" />
@@ -99,13 +99,17 @@ function FaceToy() {
     return () => f.destroy()
   }, [])
   return (
-    <div className="grid gap-5 grid-cols-[minmax(0,180px)_minmax(0,1fr)] items-center">
-      <canvas ref={cv} className="face" tabIndex={0} data-cursor="move" role="img" aria-label="A line-drawn face. Move the pointer toward a corner, or use the arrow keys, to blend in that expression." />
-      <ul className="bars" ref={list} aria-label="Expression mix">
-        {EMOTIONS.map((e) => (
-          <li key={e}><span className="word">{e}</span><span className="track"><span className="fill" style={{ transition: 'none' }} /></span><span className="pct">0%</span></li>
-        ))}
-      </ul>
+    <div className="grid gap-3">
+      {/* side by side from sm up; on phones the face sits above the bars so neither gets squeezed */}
+      <div className="grid gap-5 sm:grid-cols-[minmax(0,180px)_minmax(0,1fr)] items-center">
+        <canvas ref={cv} className="face" tabIndex={0} data-cursor="move" role="img" aria-label="A line-drawn face. Move the pointer toward a corner, or use the arrow keys, to blend in that expression." />
+        <ul className="bars tight" ref={list} aria-label="Expression mix">
+          {EMOTIONS.map((e) => (
+            <li key={e}><span className="word">{e}</span><span className="track"><span className="fill" style={{ transition: 'none' }} /></span><span className="pct">0%</span></li>
+          ))}
+        </ul>
+      </div>
+      <p className="fine">A sketch of the four classes it predicts. The CNN itself reads live webcam video.</p>
     </div>
   )
 }

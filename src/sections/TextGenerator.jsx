@@ -48,9 +48,11 @@ export default function TextGenerator() {
     setWords([...out])
   }
 
+  // The corpus is about 100 KB and the model takes a moment to build, so neither happens
+  // until the console is close to the screen. Until then it shows a saved sample.
   useEffect(() => {
     let alive = true
-    fetch(`${import.meta.env.BASE_URL}data/corpus.txt`)
+    const load = () => fetch(`${import.meta.env.BASE_URL}data/corpus.txt`)
       .then((r) => { if (!r.ok) throw new Error(r.status); return r.text() })
       .then((txt) => {
         if (!alive) return
@@ -58,8 +60,10 @@ export default function TextGenerator() {
         setStatus(`${model.current.words.toLocaleString('en-US')} words · ${model.current.vocab.toLocaleString('en-US')} unique`)
         setReady(true)
       })
-      .catch(() => { setStatus('Offline'); setNote('Text corpus failed to load. Showing a saved sample.') })
-    return () => { alive = false; runId.current++ }
+      .catch(() => { if (alive) { setStatus('Offline'); setNote('Text corpus failed to load. Showing a saved sample.') } })
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); load() } }, { rootMargin: '800px 0px' })
+    io.observe(root.current)
+    return () => { alive = false; io.disconnect(); runId.current++ }
   }, [])
   useEffect(() => { if (ready) run(true) }, [ready]) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -76,7 +80,7 @@ export default function TextGenerator() {
         <Strip><span className="name">Lab</span><span>LSTM text generator</span></Strip>
         <div className="module-head">
           <VarTitle id="work-title" text="Text generator" />
-          <p>A word-level LSTM trained on Shakespeare. Turn the temperature up and watch it lose the plot.</p>
+          <p>A word-level LSTM trained on Shakespeare. The console runs a lighter word-pair model on the same text, so it works right here. Turn the temperature up and watch it lose the plot.</p>
         </div>
         <div className="grid gap-[clamp(28px,4vw,64px)] items-start lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)]">
           <div className="grid gap-6 content-start">

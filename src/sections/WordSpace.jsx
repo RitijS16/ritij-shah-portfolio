@@ -11,16 +11,29 @@ export default function WordSpace() {
   const [sel, setSel] = useState(data.words.indexOf('king'))
   const [q, setQ] = useState('')
   const [msg, setMsg] = useState('')
+  const selRef = useRef(sel)
+  selRef.current = sel
+  // Build the 3D cloud only when it gets close to the screen; it is far down the page.
+  // Until then the panel works on its own and the cloud starts from whatever it shows.
   useEffect(() => {
-    const ws = createWordSpace(cv.current, data, { onSelect: (i) => { setSel(i); setMsg('') } })
-    api.current = ws
-    return () => ws.destroy()
+    let ws = null
+    const io = new IntersectionObserver((es) => {
+      if (!es[0].isIntersecting) return
+      io.disconnect()
+      ws = createWordSpace(cv.current, data, { initial: data.words[selRef.current], onSelect: (i) => { setSel(i); setMsg('') } })
+      api.current = ws
+    }, { rootMargin: '800px 0px' })
+    io.observe(cv.current)
+    return () => { io.disconnect(); ws?.destroy(); api.current = null }
   }, [])
+  const pick = (i) => (api.current ? api.current.select(i) : setSel(i))
   const submit = (e) => {
     e.preventDefault()
     const v = q.trim().toLowerCase()
     if (!v) return
-    if (api.current.find(v) < 0) setMsg(`“${v}” isn't one of the ${data.words.length} mapped words.`)
+    const found = api.current ? api.current.find(v) : (data.words.includes(v) ? data.words.indexOf(v) : data.words.findIndex((w) => w.startsWith(v)))
+    if (found < 0) setMsg(`“${v}” isn't one of the ${data.words.length} mapped words.`)
+    else if (!api.current) { setSel(found); setMsg('') }
   }
   return (
     <section className="module" id="space" aria-labelledby="space-title">
@@ -51,7 +64,7 @@ export default function WordSpace() {
                 const v = Math.max(0, data.sim[sel][k])
                 return (
                   <li key={j}>
-                    <button type="button" onClick={() => api.current.select(j)} className="w-full grid grid-cols-[minmax(0,1fr)_70px_4ch] gap-2.5 items-center border-0 bg-transparent px-1.5 py-[7px] rounded-[5px] text-left font-mono text-sm hover:bg-steel">
+                    <button type="button" onClick={() => pick(j)} className="w-full grid grid-cols-[minmax(0,1fr)_70px_4ch] gap-2.5 items-center border-0 bg-transparent px-1.5 py-[7px] rounded-[5px] text-left font-mono text-sm hover:bg-steel">
                       <span>{data.words[j]}</span>
                       <span className="h-1 bg-rule rounded-sm overflow-hidden"><i className="block h-full bg-signal" style={{ width: (v * 100).toFixed(0) + '%' }} /></span>
                       <span className="text-xs text-ink-3 text-right tabular-nums">{v.toFixed(2)}</span>

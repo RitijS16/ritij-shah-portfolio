@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { gsap, useGSAP } from '../lib/gsap'
+import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap'
 import { reduceMotion } from '../lib/env'
 import { roles, timeline } from '../data/resume'
 import Strip from '../components/Strip'
@@ -12,6 +12,8 @@ export default function Experience() {
     if (reduceMotion()) return
     gsap.from('.g-bar', { scaleX: 0, duration: 1.4, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: '.gantt', start: 'top 85%', once: true } })
     gsap.from('.role', { y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.role', start: 'top 90%', once: true } })
+    // the "now" marker only pulses while the timeline is on screen
+    ScrollTrigger.create({ trigger: '.gantt', start: 'top bottom', end: 'bottom top', toggleClass: 'live' })
   }, { scope: root })
 
   const hover = (id) => ({ onPointerEnter: () => setHl(id), onPointerLeave: () => setHl('') })

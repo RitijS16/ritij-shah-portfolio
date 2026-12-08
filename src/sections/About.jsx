@@ -18,14 +18,16 @@ function Clock() {
 }
 
 // Skills ticker: drifts on its own, speeds up with scroll velocity and reverses when you scroll up.
+// It only runs while it is on screen, so it costs nothing elsewhere on the page.
 function Marquee() {
   const track = useRef(null)
   useGSAP(() => {
     if (reduceMotion()) return
-    const loop = gsap.to(track.current, { xPercent: -50, duration: 38, ease: 'none', repeat: -1 })
+    const loop = gsap.to(track.current, { xPercent: -50, duration: 38, ease: 'none', repeat: -1, paused: true })
     let dir = 1
-    ScrollTrigger.create({
+    const st = ScrollTrigger.create({
       trigger: track.current, start: 'top bottom', end: 'bottom top',
+      onToggle: (self) => loop.paused(!self.isActive),
       onUpdate: (self) => {
         const v = self.getVelocity()
         if (Math.abs(v) > 5) dir = v < 0 ? -1 : 1
@@ -33,6 +35,7 @@ function Marquee() {
         gsap.to(loop, { timeScale: dir, duration: 1.2, delay: 0.25, ease: 'power2.out' })
       },
     })
+    loop.paused(!st.isActive)
   }, { scope: track })
   const items = [...about.marquee, ...about.marquee]
   return (

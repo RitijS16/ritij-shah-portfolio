@@ -20,7 +20,7 @@ export function createWordSpace(cv, data, { onSelect, initial = 'king' } = {}) {
   let W = 0, H = 0, dpr = 1, vyaw = 0, vpitch = 0, sel = index.get(initial) ?? 0, hover = -1, colors = {}
   let flying = null, lastAct = 0, drag = null
 
-  const readColors = () => { colors = { ink: tok('--ink'), ink2: tok('--ink-2'), ink3: tok('--ink-3'), sig: tok('--signal'), steel: tok('--steel') }; wake() }
+  const readColors = () => { colors = { ink: tok('--ink'), ink2: tok('--ink-2'), ink4: tok('--ink-4'), sig: tok('--signal'), steel: tok('--steel') }; wake() }
   function size() {
     const r = cv.getBoundingClientRect()
     dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -68,7 +68,7 @@ export function createWordSpace(cv, data, { onSelect, initial = 'king' } = {}) {
       const depth = clamp((z + 1.7) / 3.4, 0, 1)
       const f = Math.log(data.count[i]) / maxLog
       g.globalAlpha = i === hover ? 1 : 0.14 + 0.72 * depth * depth
-      g.fillStyle = i === hover ? colors.ink : depth > 0.55 ? colors.ink2 : colors.ink3
+      g.fillStyle = i === hover ? colors.ink : depth > 0.55 ? colors.ink2 : colors.ink4
       g.font = `${i === hover ? 600 : 400} ${((10 + 6 * f) * s).toFixed(1)}px "IBM Plex Mono", ui-monospace, monospace`
       g.fillText(data.words[i], P[i * 4], P[i * 4 + 1])
     }

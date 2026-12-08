@@ -28,4 +28,5 @@ export function sample(list) {
   return list[list.length - 1][0]
 }
 
-export const clean = (s) => s.toLowerCase().replace(/[’']/g, ' ').replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean)
+// Lowercase words, keeping apostrophes inside a word (o'er, beauty's) the way the corpus has them.
+export const clean = (s) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z'\s]/g, ' ').split(/\s+/).map((w) => w.replace(/^'+|'+$/g, '')).filter(Boolean)

@@ -1,26 +1,35 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap, SplitText, useGSAP } from '../lib/gsap'
-import { createPinscreen } from '../lib/pinscreen'
 import { fontsReady, reduceMotion } from '../lib/env'
 import { person } from '../data/resume'
+
+// three.js is the largest download on the page, so the pin wall loads alongside the first
+// render instead of holding it up. The download starts as soon as this module runs.
+const pinscreenModule = import('../lib/pinscreen')
 
 const DEFAULT = 'RITIJ'
 const cleanWord = (s) => s.toUpperCase().replace(/[^A-Z0-9 &!?.-]/g, '').slice(0, 10)
 
 export default function Hero() {
-  const root = useRef(null), pinsRef = useRef(null), api = useRef(null), fresh = useRef(true)
+  const root = useRef(null), pinsRef = useRef(null), api = useRef(null), fresh = useRef(true), wordRef = useRef(DEFAULT)
   const [word, setWord] = useState(DEFAULT)
   const [count, setCount] = useState(0)
 
   useEffect(() => {
-    const p = createPinscreen(pinsRef.current, { word: '', onCount: setCount })
-    api.current = p
-    let alive = true
-    fontsReady().then(() => alive && p.setWord(DEFAULT))
-    return () => { alive = false; p.destroy(); api.current = null }
+    let alive = true, p = null
+    pinscreenModule
+      .then(({ createPinscreen }) => {
+        if (!alive) return
+        p = createPinscreen(pinsRef.current, { word: '', onCount: setCount })
+        api.current = p
+        return fontsReady()
+      })
+      // spell whatever is in the field by now; the visitor may have typed while three.js loaded
+      .then(() => { if (alive && p) p.setWord(wordRef.current.trim() || DEFAULT) })
+      .catch(() => pinsRef.current?.classList.add('off'))
+    return () => { alive = false; p?.destroy(); api.current = null }
   }, [])
 
-  const wordRef = useRef(DEFAULT)
   const apply = (w) => { const v = cleanWord(w); wordRef.current = v; setWord(v); api.current?.setWord(v.trim() || DEFAULT) }
 
   // typing anywhere while the hero is on screen rewrites the pins
@@ -69,7 +78,7 @@ export default function Hero() {
     <section className="hero" id="top" ref={root} aria-label="Introduction">
       <div className="pins" ref={pinsRef} data-speed="0.82" data-cursor="press" role="img" aria-label="A 3D pin-art wall. The pins spell the word in the text field and react to your pointer." />
       <div className="hero-top wrap">
-        <span className="label">Pinscreen · {count.toLocaleString('en-US')} pins</span>
+        <span className="label">Pinscreen{count ? ` · ${count.toLocaleString('en-US')} pins` : ''}</span>
         <span className="label">Word: {word.trim() || DEFAULT}</span>
       </div>
       <div className="hero-copy wrap">

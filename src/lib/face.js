@@ -21,6 +21,7 @@ export function createFace(cv, { onMix } = {}) {
   const g = cv.getContext('2d')
   const reduce = reduceMotion()
   const ptr = { x: 0.78, y: 0.22 }
+  const aim = { ...ptr } // where the pointer is heading; arrow keys step from here, so quick presses add up
   const cur = { ...SHAPES[0] }
   let user = false, visible = false, running = false, t = 0
   const qx = gsap.quickTo(ptr, 'x', { duration: 0.5, ease: 'power3.out', onUpdate: () => kick() })
@@ -73,7 +74,8 @@ export function createFace(cv, { onMix } = {}) {
   function setFrom(e) {
     const r = cv.getBoundingClientRect()
     user = true
-    qx(clamp((e.clientX - r.left) / r.width, 0, 1)); qy(clamp((e.clientY - r.top) / r.height, 0, 1))
+    aim.x = clamp((e.clientX - r.left) / r.width, 0, 1); aim.y = clamp((e.clientY - r.top) / r.height, 0, 1)
+    qx(aim.x); qy(aim.y)
     kick()
   }
   const onMove = (e) => { if (e.pointerType === 'mouse' || e.buttons) setFrom(e) }
@@ -81,8 +83,11 @@ export function createFace(cv, { onMix } = {}) {
   const onKey = (e) => {
     const k = { ArrowLeft: [-0.08, 0], ArrowRight: [0.08, 0], ArrowUp: [0, -0.08], ArrowDown: [0, 0.08] }[e.key]
     if (!k) return
-    e.preventDefault(); user = true
-    qx(clamp(ptr.x + k[0], 0, 1)); qy(clamp(ptr.y + k[1], 0, 1)); kick()
+    e.preventDefault()
+    if (!user) { aim.x = ptr.x; aim.y = ptr.y } // take over from the idle drift wherever it is
+    user = true
+    aim.x = clamp(aim.x + k[0], 0, 1); aim.y = clamp(aim.y + k[1], 0, 1)
+    qx(aim.x); qy(aim.y); kick()
   }
   cv.addEventListener('pointermove', onMove)
   cv.addEventListener('pointerdown', onDown)

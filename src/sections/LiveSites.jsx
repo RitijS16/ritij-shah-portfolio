@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { gsap, ScrollTrigger, useGSAP } from '../lib/gsap'
 import { finePointer, reduceMotion } from '../lib/env'
-import { sites } from '../data/resume'
+import { moreSites, sites } from '../data/resume'
 import Strip from '../components/Strip'
 import VarTitle from '../components/VarTitle'
 import Magnetic from '../components/Magnetic'
@@ -12,6 +12,9 @@ const src = (f) => `${import.meta.env.BASE_URL}sites/${f}.webp`
 function Site({ site, index }) {
   const root = useRef(null), stage = useRef(null)
   const [frame, setFrame] = useState(0)
+  // Only the first screenshot loads with the page; the others (~280 KB for both sites) are
+  // fetched when the window starts to scroll into view, before the first one cycles away.
+  const [armed, setArmed] = useState(false)
   const n = site.frames.length
 
   useGSAP(() => {
@@ -28,8 +31,9 @@ function Site({ site, index }) {
       setFrame(k)
     }
     const stop = () => clearInterval(timer)
-    const start = () => { stop(); if (!reduce) timer = setInterval(() => { if (!hovering) show(cur + 1) }, 2400 + index * 300) }
+    const start = () => { stop(); setArmed(true); if (!reduce) timer = setInterval(() => { if (!hovering) show(cur + 1) }, 2400 + index * 300) }
     const st = ScrollTrigger.create({ trigger: stage.current, start: 'top 90%', end: 'bottom 10%', onToggle: (s) => (s.isActive ? start() : stop()) })
+    const arm = ScrollTrigger.create({ trigger: stage.current, start: 'top bottom', once: true, onEnter: () => setArmed(true) })
 
     const el = stage.current
     const fine = finePointer()
@@ -51,7 +55,7 @@ function Site({ site, index }) {
       gsap.from(root.current, { y: 60, autoAlpha: 0, duration: 1.1, ease: 'expo.out', delay: index * 0.12, scrollTrigger: { trigger: root.current, start: 'top 90%', once: true } })
       gsap.fromTo(root.current.querySelector('.phone'), { yPercent: 14 }, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true } })
     }
-    return () => { stop(); st.kill(); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); el.removeEventListener('pointerup', tap) }
+    return () => { stop(); st.kill(); arm.kill(); el.removeEventListener('pointermove', move); el.removeEventListener('pointerleave', leave); el.removeEventListener('pointerup', tap) }
   }, { scope: root })
 
   return (
@@ -65,7 +69,7 @@ function Site({ site, index }) {
             </div>
             <div className="browser-view">
               {site.frames.map(([f, cap], i) => (
-                <img key={f} className="frame-img" src={src(f)} alt={`${site.name}: ${cap}`} width="1600" height="1000" loading={i ? 'lazy' : 'eager'} decoding="async" draggable="false" />
+                <img key={f} className="frame-img" src={i === 0 || armed ? src(f) : undefined} alt={`${site.name}: ${cap}`} width="1600" height="1000" loading="lazy" decoding="async" draggable="false" />
               ))}
             </div>
           </div>
@@ -88,14 +92,42 @@ function Site({ site, index }) {
   )
 }
 
+// The rest of the work as a plain list of links, numbered on from the featured sites.
+function MoreSites() {
+  const root = useRef(null)
+  useGSAP(() => {
+    if (reduceMotion()) return
+    gsap.from('li', { y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.07, ease: 'power3.out', scrollTrigger: { trigger: root.current, start: 'top 88%', once: true } })
+  }, { scope: root })
+  return (
+    <div className="more-sites" ref={root}>
+      <h3 className="label m-0" id="more-sites-title">More sites</h3>
+      <ul aria-labelledby="more-sites-title">
+        {moreSites.map((s, i) => (
+          <li key={s.id}>
+            <a href={s.url} target="_blank" rel="noopener" data-cursor="visit">
+              <span className="n" aria-hidden="true">{String(sites.length + i + 1).padStart(2, '0')}</span>
+              <span className="nm">{s.name}</span>
+              <span className="kd">{s.kind}</span>
+              <span className="dm">{s.domain}</span>
+              <span className="arr" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 export default function LiveSites() {
   return (
     <section className="module" id="work" aria-labelledby="sites-title">
       <div className="wrap">
-        <Strip><span className="name">Work</span><span><b>{sites.length}</b> live sites</span><span className="end">Hover to scrub</span></Strip>
+        <Strip><span className="name">Work</span><span><b>{sites.length + moreSites.length}</b> live sites</span><span className="end">{finePointer() ? 'Hover to scrub' : 'Tap to flip through'}</span></Strip>
         <div className="module-head"><VarTitle id="sites-title" text="Live sites" /></div>
         <div className="grid gap-[clamp(96px,12vw,180px)]">
           {sites.map((s, i) => <Site key={s.id} site={s} index={i} />)}
+          <MoreSites />
         </div>
       </div>
     </section>
