@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { gsap, SplitText, useGSAP } from '../lib/gsap'
+import { gsap, useGSAP } from '../lib/gsap'
 import { fontsReady, reduceMotion } from '../lib/env'
 import { person } from '../data/resume'
 
@@ -59,24 +59,16 @@ export default function Hero() {
     return () => { io.disconnect(); window.removeEventListener('keydown', key) }
   }, [])
 
+  // one short fade and rise, top to bottom
   useGSAP(() => {
     if (reduceMotion()) return
-    SplitText.create('.hero h1', {
-      type: 'lines', mask: 'lines', autoSplit: true,
-      // returning the tween lets SplitText re-split on font load / resize without losing progress
-      onSplit: (self) => gsap.from(self.lines, { yPercent: 110, duration: 1.2, stagger: 0.09, ease: 'expo.out', delay: 0.15 }),
-    })
-    const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.15 })
-    tl.from('.hero .eyebrow', { y: 14, autoAlpha: 0, duration: 0.8 }, 0.05)
-      .from('.hero .lede', { y: 18, autoAlpha: 0, duration: 1 }, 0.35)
-      .from('.hero .hints > *', { y: 12, autoAlpha: 0, duration: 0.7, stagger: 0.06 }, 0.45)
-      .from('.hero .pin-field', { y: 16, autoAlpha: 0, duration: 0.9 }, 0.55)
-      .from('.hero-top .label', { autoAlpha: 0, duration: 0.8, stagger: 0.1 }, 0.6)
+    gsap.from('.hero .eyebrow, .hero h1, .hero .lede, .hero-side', { y: 12, autoAlpha: 0, duration: 0.5, stagger: 0.05, ease: 'power4.out', delay: 0.1 })
+    gsap.from('.hero-top .label', { autoAlpha: 0, duration: 0.4, ease: 'power4.out', delay: 0.3 })
   }, { scope: root })
 
   return (
     <section className="hero" id="top" ref={root} aria-label="Introduction">
-      <div className="pins" ref={pinsRef} data-speed="0.82" data-cursor="press" role="img" aria-label="A 3D pin-art wall. The pins spell the word in the text field and react to your pointer." />
+      <div className="pins" ref={pinsRef} data-cursor="press" role="img" aria-label="A 3D pin-art wall. The pins spell the word in the text field and react to your pointer." />
       <div className="hero-top wrap">
         <span className="label">Pinscreen{count ? ` · ${count.toLocaleString('en-US')} pins` : ''}</span>
         <span className="label">Word: {word.trim() || DEFAULT}</span>
@@ -84,7 +76,7 @@ export default function Hero() {
       <div className="hero-copy wrap">
         <div>
           <span className="label eyebrow">{person.name} · {person.role} · {person.city}</span>
-          <h1>I build web apps and AI tools that move.</h1>
+          <h1>I build websites for cafés and studios, and AI&nbsp;tools you can play with</h1>
           <p className="lede">Currently building at Gritfox. Type a word to rewrite the pins.</p>
         </div>
         <div className="hero-side">

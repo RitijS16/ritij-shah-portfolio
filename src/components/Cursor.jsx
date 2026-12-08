@@ -8,10 +8,10 @@ export default function Cursor() {
   useEffect(() => {
     if (!finePointer()) return
     document.documentElement.classList.add('cx')
-    const rx = gsap.quickTo(ring.current, 'x', { duration: 0.18, ease: 'power3.out' })
-    const ry = gsap.quickTo(ring.current, 'y', { duration: 0.18, ease: 'power3.out' })
-    const lx = gsap.quickTo(label.current, 'x', { duration: 0.35, ease: 'power3.out' })
-    const ly = gsap.quickTo(label.current, 'y', { duration: 0.35, ease: 'power3.out' })
+    const rx = gsap.quickTo(ring.current, 'x', { duration: 0.18, ease: 'power4.out' })
+    const ry = gsap.quickTo(ring.current, 'y', { duration: 0.18, ease: 'power4.out' })
+    const lx = gsap.quickTo(label.current, 'x', { duration: 0.35, ease: 'power4.out' })
+    const ly = gsap.quickTo(label.current, 'y', { duration: 0.35, ease: 'power4.out' })
     let shown = '', px = -1, py = -1
     const update = (t) => {
       if (!t || !t.closest) return
@@ -23,8 +23,8 @@ export default function Cursor() {
       if (want !== shown) {
         shown = want
         if (want) label.current.textContent = want
-        gsap.to(label.current, { autoAlpha: want ? 1 : 0, scale: want ? 1 : 0.6, duration: 0.25, ease: 'power2.out' })
-        gsap.to(ring.current, { scale: want ? 1.7 : 1, duration: 0.35, ease: 'back.out(2)' })
+        gsap.to(label.current, { autoAlpha: want ? 1 : 0, duration: 0.15, ease: 'power4.out' })
+        gsap.to(ring.current, { scale: want ? 1.7 : 1, duration: 0.2, ease: 'power4.out' })
       }
     }
     const move = (e) => {
@@ -34,8 +34,8 @@ export default function Cursor() {
       update(e.target)
     }
     const scroll = () => { if (px >= 0) update(document.elementFromPoint(px, py)) }
-    const down = () => gsap.to(ring.current, { scale: 0.7, duration: 0.15 })
-    const up = () => gsap.to(ring.current, { scale: shown ? 1.7 : 1, duration: 0.4, ease: 'back.out(3)' })
+    const down = () => gsap.to(ring.current, { scale: 0.8, duration: 0.12, ease: 'power4.out' })
+    const up = () => gsap.to(ring.current, { scale: shown ? 1.7 : 1, duration: 0.2, ease: 'power4.out' })
     const leave = () => root.current.classList.remove('on')
     gsap.set(label.current, { autoAlpha: 0 })
     window.addEventListener('pointermove', move, { passive: true })

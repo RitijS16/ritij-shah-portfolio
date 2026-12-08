@@ -21,7 +21,7 @@ export const sites = [
     kind: 'Café & bakery · Riyadh',
     url: 'https://sevn-cafe.vercel.app/',
     domain: 'sevn-cafe.vercel.app',
-    desc: 'Bilingual café site where a coffee pours as you scroll.',
+    desc: 'Bilingual café site where a coffee pours as you scroll',
     tags: ['Next.js', 'React', 'English + Arabic'],
     frames: [['sevn-0', 'Bean'], ['sevn-1', 'Grind'], ['sevn-2', 'Extract'], ['sevn-3', 'Pour'], ['sevn-4', 'Serve']],
     mobile: 'sevn-mobile',
@@ -32,7 +32,7 @@ export const sites = [
     kind: 'Branding studio',
     url: 'https://www.gritfox.in/',
     domain: 'gritfox.in',
-    desc: 'Studio site with a showreel, 13 case studies and a hands-on playbook.',
+    desc: 'Studio site with a showreel, 13 case studies and a hands-on playbook',
     tags: ['React', 'Vite', 'Lenis'],
     frames: [['gritfox-0', 'Intro'], ['gritfox-1', 'Work'], ['gritfox-2', 'Playbook'], ['gritfox-3', 'Numbers']],
     mobile: 'gritfox-mobile',
@@ -59,7 +59,7 @@ export const projects = [
     kind: 'ML · LLM',
     title: 'Finance & EMI advisor',
     tags: ['Scikit-learn', 'OpenAI'],
-    desc: 'Expense tracking, EMI analysis and risk scoring with Random Forest and Isolation Forest.',
+    desc: 'Expense tracking, EMI analysis and risk scoring with Random Forest and Isolation Forest',
     toy: 'emi',
   },
   {
@@ -67,7 +67,7 @@ export const projects = [
     kind: 'Computer vision',
     title: 'Facial emotion recognition',
     tags: ['TensorFlow', 'OpenCV'],
-    desc: 'A real-time CNN that reads happy, sad, angry or neutral from live video.',
+    desc: 'A real-time CNN that reads happy, sad, angry or neutral from live video',
     toy: 'face',
   },
   {
@@ -75,14 +75,14 @@ export const projects = [
     kind: 'Research · 2025',
     title: 'Explainable cancer detection',
     tags: ['Python', 'SHAP'],
-    desc: 'A detection model whose every prediction is explained with SHAP.',
+    desc: 'A detection model whose every prediction is explained with SHAP',
   },
   {
     id: 'uber',
     kind: 'Data',
     title: 'Uber data analysis',
     tags: ['SQL', 'Power BI'],
-    desc: '100K+ trips mapped to peak hours and hotspots.',
+    desc: '100K+ trips mapped to peak hours and hotspots',
   },
 ]
 
@@ -91,17 +91,17 @@ export const timeline = { start: 'Mar 2025', months: 21, ticks: [[0, 'Mar 25'], 
 
 export const roles = [
   { id: 'gritfox', short: 'Gritfox', title: 'AI & Technology Intern', org: 'Gritfox', when: 'Oct 2026 – now', start: 19, end: 21, now: true,
-    line: 'Websites, ERP modules and AI automation for FMCG clients.' },
+    line: 'Websites, ERP modules and AI automation for FMCG clients' },
   { id: 'terabit', short: 'Terabit Support', title: 'Full Stack Developer Intern', org: 'Terabit Support', when: 'Jan – Jun 2026', start: 10, end: 16,
-    line: "Shipped ISB's website on React and Django, APIs included." },
+    line: "Shipped ISB's website on React and Django, APIs included" },
   { id: 'research', short: 'PhD research', title: 'Python & ML Research Intern', org: 'PhD research project', when: 'Jun – Aug 2025', start: 3, end: 6,
-    line: 'Cancer-detection model with SHAP explainability.' },
+    line: 'Cancer-detection model with SHAP explainability' },
   { id: 'aftermath', short: 'Aftermath Ventures', title: 'Operations Executive', org: 'Aftermath Ventures', when: 'Mar 2025 – Jun 2026', start: 0, end: 16,
-    line: 'Ran operations for large esports and tech events.' },
+    line: 'Ran operations for large esports and tech events' },
 ]
 
 export const about = {
-  intro: 'CS graduate from Mumbai, working across React, Django and machine learning.',
+  intro: 'CS graduate from Mumbai, working across React, Django and machine learning',
   badges: [
     ['B.Tech CSE', 'Bharati Vidyapeeth · CGPA 8.2'],
     ['Technical Secretary', '“Excellence” award, Tech-Fest'],
@@ -114,5 +114,4 @@ export const about = {
     ['Data', ['PostgreSQL', 'MySQL', 'MongoDB', 'Power BI', 'Tableau']],
     ['Cloud', ['AWS', 'Linux', 'Git']],
   ],
-  marquee: ['Python', 'React', 'Django', 'TensorFlow', 'Scikit-learn', 'REST APIs', 'PostgreSQL', 'Power BI', 'SHAP', 'AWS'],
 }

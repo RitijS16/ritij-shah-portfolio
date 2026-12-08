@@ -39,11 +39,11 @@ export default function TopBar() {
     return () => { io.disconnect(); ioTop.disconnect(); window.removeEventListener('pointermove', move) }
   }, [])
 
-  // slide the orange underline to the active link
+  // slide the orange underline to the active link; it is 1px wide and scaled, so only transforms animate
   useEffect(() => {
     const a = nav.current?.querySelector(`a[data-id="${active}"]`)
-    if (!a || getComputedStyle(a).display === 'none') { gsap.to(ink.current, { width: 0, duration: 0.3 }); return }
-    gsap.to(ink.current, { x: a.offsetLeft, width: a.offsetWidth, duration: 0.5, ease: 'expo.out' })
+    if (!a || getComputedStyle(a).display === 'none') { gsap.to(ink.current, { scaleX: 0, duration: 0.2, ease: 'power4.out' }); return }
+    gsap.to(ink.current, { x: a.offsetLeft, scaleX: a.offsetWidth, duration: 0.4, ease: 'power4.out' })
   }, [active])
 
   const go = (e, id) => { e.preventDefault(); scrollToId(id) }

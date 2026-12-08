@@ -12,7 +12,7 @@ function Tween({ value, format }) {
   const ref = useRef(null), state = useRef({ v: value })
   useEffect(() => {
     gsap.to(state.current, {
-      v: value, duration: reduceMotion() ? 0 : 0.7, ease: 'power3.out', overwrite: true,
+      v: value, duration: reduceMotion() ? 0 : 0.4, ease: 'power4.out', overwrite: true,
       onUpdate: () => { if (ref.current) ref.current.textContent = format(state.current.v) },
     })
   }, [value, format])
@@ -47,16 +47,16 @@ function EmiToy() {
       if (!w) return
       c.width = Math.round(w * dpr); c.height = Math.round(h * dpr)
       g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h)
-      const n = rows.length, gap = n > 48 ? 0.5 : 1.5, bw = (w - gap * (n - 1)) / n, top = 8, bottom = h - 18
+      const n = rows.length, gap = n > 48 ? 0.5 : 1.5, bw = (w - gap * (n - 1)) / n, top = 8, bottom = h - 20
       const ink4 = tok('--ink-4'), sig = tok('--signal'), ink2 = tok('--ink-2')
       rows.forEach(([pr, i], k) => {
         const x = k * (bw + gap), hp = ((bottom - top) * pr) / (pr + i), hi = ((bottom - top) * i) / (pr + i)
         g.fillStyle = ink4; g.fillRect(x, bottom - hp, bw, hp)
         g.fillStyle = sig; g.fillRect(x, bottom - hp - hi, bw, hi)
       })
-      g.fillStyle = ink2; g.font = '400 11px "IBM Plex Mono", monospace'
-      g.textAlign = 'left'; g.fillText('Month 1', 0, h - 3)
-      g.textAlign = 'right'; g.fillText('Month ' + n, w, h - 3)
+      g.fillStyle = ink2; g.font = '400 12px "IBM Plex Mono", monospace'
+      g.textAlign = 'left'; g.fillText('Month 1', 0, h - 4)
+      g.textAlign = 'right'; g.fillText('Month ' + n, w, h - 4)
     }
     draw()
     const ro = new ResizeObserver(draw); ro.observe(c)
@@ -73,10 +73,10 @@ function EmiToy() {
       </div>
       <div className="grid gap-3 content-start">
         <div className="flex flex-wrap gap-x-6 gap-y-2">
-          <div className="grid gap-1 [&_b]:text-signal-ink"><span className="label">EMI / month</span><Tween value={emi} format={inr} /></div>
+          <div className="grid gap-1"><span className="label">EMI / month</span><Tween value={emi} format={inr} /></div>
           <div className="grid gap-1"><span className="label">Interest</span><Tween value={emi * ten - amt} format={inr} /></div>
         </div>
-        <canvas ref={cv} className="w-full h-[110px] block" role="img" aria-label="Each month's EMI split into principal (grey) and interest (orange)" />
+        <canvas ref={cv} className="w-full h-[112px] block" role="img" aria-label="Each month's EMI split into principal (grey) and interest (orange)" />
       </div>
     </div>
   )
@@ -91,7 +91,7 @@ function FaceToy() {
         const top = w.indexOf(Math.max(...w))
         lis.forEach((li, i) => {
           li.classList.toggle('pick', i === top)
-          li.querySelector('.fill').style.width = (w[i] * 100).toFixed(1) + '%'
+          li.querySelector('.fill').style.transform = `scaleX(${w[i].toFixed(3)})`
           li.querySelector('.pct').textContent = Math.round(w[i] * 100) + '%'
         })
       },
@@ -118,7 +118,7 @@ export default function Projects() {
   const root = useRef(null)
   useGSAP(() => {
     if (reduceMotion()) return
-    gsap.from('.proj', { y: 50, autoAlpha: 0, duration: 1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.proj', start: 'top 88%', once: true } })
+    gsap.from('.proj', { y: 12, autoAlpha: 0, duration: 0.5, stagger: 0.05, ease: 'power4.out', scrollTrigger: { trigger: '.proj', start: 'top 88%', once: true } })
   }, { scope: root })
 
   const spans = { finance: 'lg:col-span-7', emotion: 'lg:col-span-5', shap: 'lg:col-span-6', uber: 'lg:col-span-6' }
@@ -132,7 +132,7 @@ export default function Projects() {
             <article key={p.id} className={'proj card ' + spans[p.id]} aria-labelledby={'p-' + p.id}>
               <div className="proj-reveal flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
                 <div className="min-w-0"><span className="label">{p.kind}</span><h3 id={'p-' + p.id}>{p.title}</h3></div>
-                <div className="tags flex flex-wrap gap-1.5">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
+                <div className="tags flex flex-wrap gap-2">{p.tags.map((t) => <span key={t}>{t}</span>)}</div>
               </div>
               <p className="proj-reveal m-0 text-ink-2 max-w-[52ch]">{p.desc}</p>
               {p.toy === 'emi' && <EmiToy />}

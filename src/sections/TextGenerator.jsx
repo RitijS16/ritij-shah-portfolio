@@ -5,7 +5,6 @@ import { buildModel, clean, nextOdds, sample } from '../lib/markov'
 import { lstm } from '../data/resume'
 import Strip from '../components/Strip'
 import VarTitle from '../components/VarTitle'
-import Magnetic from '../components/Magnetic'
 
 const mood = (t) => (t < 0.45 ? 'Safe' : t <= 1.2 ? 'Balanced' : 'Wild')
 const SAMPLE = 'a soul of the unworthy a maid never doubt till that time of night together had quiet'.split(' ').map((w) => ({ w, hot: false }))
@@ -69,8 +68,8 @@ export default function TextGenerator() {
 
   useGSAP(() => {
     if (reduceMotion()) return
-    gsap.from('.flow > *', { x: -24, autoAlpha: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', scrollTrigger: { trigger: '.flow', start: 'top 85%', once: true } })
-    gsap.from('.console', { y: 60, autoAlpha: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.console', start: 'top 88%', once: true } })
+    gsap.from('.flow > *', { y: 8, autoAlpha: 0, duration: 0.4, stagger: 0.05, ease: 'power4.out', scrollTrigger: { trigger: '.flow', start: 'top 85%', once: true } })
+    gsap.from('.console', { y: 12, autoAlpha: 0, duration: 0.5, ease: 'power4.out', scrollTrigger: { trigger: '.console', start: 'top 88%', once: true } })
   }, { scope: root })
 
   const fill = ((temp - 0.1) / 1.9) * 100
@@ -87,12 +86,12 @@ export default function TextGenerator() {
             <ol className="flow" aria-label="Model architecture">
               {lstm.flow.map(([k, v]) => <li key={k}><b>{k}</b><span>{v}</span></li>)}
             </ol>
-            <div><Magnetic className="btn" href={lstm.repo} target="_blank" rel="noopener" data-cursor="open">Code <span className="arr" aria-hidden="true">↗</span></Magnetic></div>
+            <div><a className="btn" href={lstm.repo} target="_blank" rel="noopener" data-cursor="open">Code <span className="arr" aria-hidden="true">↗</span></a></div>
           </div>
 
           <div className="console" aria-label="Temperature console">
             <div className="console-top"><span className="label">Temperature console</span><span className="label">{status}</span></div>
-            <div className="grid gap-5 p-[clamp(16px,2.4vw,26px)]">
+            <div className="grid gap-5 p-[clamp(16px,2.4vw,24px)]">
               <div className="flex flex-wrap gap-2" role="group" aria-label="Seed phrases">
                 {lstm.seeds.map((s) => (
                   <button key={s} className="chip" type="button" aria-pressed={seed === s} onClick={() => { setSeed(s); run(false, s) }}>{s}</button>
@@ -104,7 +103,7 @@ export default function TextGenerator() {
                   <input id="seed" type="text" value={seed} maxLength={80} autoComplete="off" spellCheck="false"
                     onChange={(e) => setSeed(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); run(false) } }} />
                 </div>
-                <Magnetic as="button" className="btn go" type="button" data-cursor="write" disabled={!ready} onClick={() => run(false)}>Generate</Magnetic>
+                <button className="btn go" type="button" data-cursor="write" disabled={!ready} onClick={() => run(false)}>Generate</button>
               </div>
               <div className="grid gap-1">
                 <div className="temp-head"><label className="label" htmlFor="temp">Temperature · {mood(temp)}</label><output htmlFor="temp">{temp.toFixed(2)}</output></div>
@@ -119,7 +118,7 @@ export default function TextGenerator() {
                 {odds?.top.map(([w, p]) => (
                   <li key={w} className={w === odds.pick ? 'pick' : ''}>
                     <span className="word">{w}</span>
-                    <span className="track"><span className="fill" style={{ width: (p * 100).toFixed(1) + '%' }} /></span>
+                    <span className="track"><span className="fill" style={{ transform: `scaleX(${p.toFixed(3)})` }} /></span>
                     <span className="pct">{(p * 100).toFixed(p < 0.1 ? 1 : 0)}%</span>
                   </li>
                 ))}

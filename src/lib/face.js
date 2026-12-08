@@ -34,11 +34,11 @@ export function createFace(cv, { onMix } = {}) {
     g.setTransform(dpr, 0, 0, dpr, 0, 0)
     g.clearRect(0, 0, S, S)
     const ink = tok('--ink'), ink3 = tok('--ink-3'), sig = tok('--signal')
-    g.font = '500 10px "IBM Plex Mono", monospace'; g.fillStyle = ink3
-    g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText('ANGRY', 10, 10)
-    g.textAlign = 'right'; g.fillText('HAPPY', S - 10, 10)
-    g.textBaseline = 'bottom'; g.fillText('NEUTRAL', S - 10, S - 10)
-    g.textAlign = 'left'; g.fillText('SAD', 10, S - 10)
+    g.font = '400 12px "IBM Plex Mono", monospace'; g.fillStyle = ink3
+    g.textAlign = 'left'; g.textBaseline = 'top'; g.fillText('Angry', 8, 8)
+    g.textAlign = 'right'; g.fillText('Happy', S - 8, 8)
+    g.textBaseline = 'bottom'; g.fillText('Neutral', S - 8, S - 8)
+    g.textAlign = 'left'; g.fillText('Sad', 8, S - 8)
     const cx = S / 2, cy = S / 2 + S * 0.02, R = S * 0.3, c = cur
     g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = ink; g.lineWidth = Math.max(2, S * 0.008)
     g.beginPath(); g.ellipse(cx, cy, R * 0.92, R, 0, 0, Math.PI * 2); g.stroke()
