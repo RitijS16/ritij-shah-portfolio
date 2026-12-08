@@ -34,6 +34,8 @@ export default function Cursor() {
       update(e.target)
     }
     const scroll = () => { if (px >= 0) update(document.elementFromPoint(px, py)) }
+    // a click can relabel what is under the pointer (the theme switch does), so read it again
+    const click = () => requestAnimationFrame(scroll)
     const down = () => gsap.to(ring.current, { scale: 0.8, duration: 0.12, ease: 'power4.out' })
     const up = () => gsap.to(ring.current, { scale: shown ? 1.7 : 1, duration: 0.2, ease: 'power4.out' })
     const leave = () => root.current.classList.remove('on')
@@ -42,6 +44,7 @@ export default function Cursor() {
     window.addEventListener('scroll', scroll, { passive: true })
     window.addEventListener('pointerdown', down)
     window.addEventListener('pointerup', up)
+    window.addEventListener('click', click)
     document.addEventListener('pointerleave', leave)
     window.addEventListener('blur', leave)
     return () => {
@@ -50,6 +53,7 @@ export default function Cursor() {
       window.removeEventListener('scroll', scroll)
       window.removeEventListener('pointerdown', down)
       window.removeEventListener('pointerup', up)
+      window.removeEventListener('click', click)
       document.removeEventListener('pointerleave', leave)
       window.removeEventListener('blur', leave)
     }

@@ -96,7 +96,7 @@ export const roles = [
     line: "Shipped ISB's website on React and Django, APIs included" },
   { id: 'research', short: 'PhD research', title: 'Python & ML Research Intern', org: 'PhD research project', when: 'Jun – Aug 2025', start: 3, end: 6,
     line: 'Cancer-detection model with SHAP explainability' },
-  { id: 'aftermath', short: 'Aftermath Ventures', title: 'Operations Executive', org: 'Aftermath Ventures', when: 'Mar 2025 – Jun 2026', start: 0, end: 16,
+  { id: 'aftermath', short: 'Aftermath Ventures', title: 'Operations Executive', org: 'Aftermath Ventures', type: 'Part-time', when: 'Mar 2025 – Jun 2026', start: 0, end: 16,
     line: 'Ran operations for large esports and tech events' },
 ]
 

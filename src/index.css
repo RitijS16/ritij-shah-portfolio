@@ -95,7 +95,8 @@
     background: var(--steel); border-bottom: 1px solid var(--rule);
   }
   .brand { font: 600 18px/1 var(--f-display); font-variation-settings: "wdth" 125; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
-  .nav { display: flex; gap: 4px; margin-left: auto; }
+  .bar-end { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+  .nav { display: flex; gap: 4px; }
   .nav a {
     font: 500 13px/16px var(--f-mono); text-decoration: none;
     padding: 8px 10px; border-radius: 6px; color: var(--ink-2); position: relative;
@@ -105,6 +106,11 @@
   .nav a[aria-current="true"] { color: var(--ink); }
   /* 1px wide and scaled to the active link, so it moves with transforms only */
   .nav-ink { position: absolute; bottom: -1px; left: 0; width: 1px; height: 2px; background: var(--signal); transform-origin: 0 0; transform: scaleX(0); pointer-events: none; }
+  /* light/dark switch: the height and colours of a nav link, with a 16px icon */
+  .theme { display: grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0;
+    border: 0; border-radius: 6px; background: none; color: var(--ink-2);
+    transition: color .15s var(--ease), background .15s var(--ease); }
+  .theme:hover { color: var(--ink); background: var(--panel); }
   .readout { display: flex; gap: 12px; font: 400 12px/1 var(--f-mono); color: var(--ink-3); font-variant-numeric: tabular-nums; min-width: 128px; justify-content: flex-end; }
   .readout b { font-weight: 500; color: var(--ink); display: inline-block; min-width: 4ch; text-align: right; }
   /* résumé: the one outlined control in the bar, so it reads as a button rather than a section link.
@@ -117,11 +123,13 @@
   .cv .arr { display: inline-block; transition: transform .15s var(--ease); }
   .cv:hover .arr { transform: translate(2px, -2px); }
   /* as the bar narrows: the x/y readout goes first, then the optional links, then spacing tightens;
-     on the very smallest phones Work (one scroll below the hero) makes room for Résumé */
+     on phones under 370px Work (one scroll below the hero) makes room for the theme switch and
+     Résumé, and under 320px (folded phones) Contact goes too */
   @media (max-width: 1023px) { .readout { display: none; } }
   @media (max-width: 760px) { .nav a.opt { display: none; } .topbar { gap: 12px; } }
   @media (max-width: 420px) { .topbar { gap: 8px; } .nav a { padding-inline: 8px; } .cv { padding-inline: 8px; } .cv .arr { display: none; } }
-  @media (max-width: 340px) { .nav a[data-id="work"] { display: none; } }
+  @media (max-width: 369px) { .nav a[data-id="work"] { display: none; } }
+  @media (max-width: 319px) { .nav { display: none; } }
 
   /* strips */
   .strip {

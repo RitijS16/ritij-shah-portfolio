@@ -40,7 +40,7 @@ export default function Experience() {
           {roles.map((r) => (
             <article key={r.id} className={'role grid gap-x-6 gap-y-1 py-6 border-b border-rule md:grid-cols-[17ch_minmax(0,2fr)_minmax(0,3fr)] items-baseline' + (hl === r.id ? ' hl' : '')} {...hover(r.id)}>
               <span className="font-mono text-xs text-ink-3 tabular-nums">{r.when}</span>
-              <h3 className="m-0 text-[17px] leading-snug font-medium">{r.title} <span className="font-normal text-ink-2">· {r.org}</span></h3>
+              <h3 className="m-0 text-[17px] leading-snug font-medium">{r.title} <span className="font-normal text-ink-2">· {r.org}{r.type ? ` · ${r.type}` : ''}</span></h3>
               <p className="m-0 text-ink-2">{r.line}</p>
             </article>
           ))}

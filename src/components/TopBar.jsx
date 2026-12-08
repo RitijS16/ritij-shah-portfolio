@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gsap, ScrollSmoother } from '../lib/gsap'
 import { person } from '../data/resume'
+import ThemeToggle from './ThemeToggle'
 
 const LINKS = [
   ['work', 'Work', ''],
@@ -50,12 +51,16 @@ export default function TopBar() {
   return (
     <header className="topbar">
       <a className="brand" href="#top" onClick={(e) => go(e, 'top')} aria-label="Ritij Shah, back to top">Ritij Shah</a>
-      <nav className="nav relative" aria-label="Sections" ref={nav}>
-        {LINKS.map(([id, text, cls]) => (
-          <a key={id} href={'#' + id} data-id={id} className={cls} aria-current={active === id ? 'true' : 'false'} onClick={(e) => go(e, id)}>{text}</a>
-        ))}
-        <span className="nav-ink" ref={ink} aria-hidden="true" />
-      </nav>
+      {/* the theme switch sits with the links, outside the nav landmark */}
+      <div className="bar-end">
+        <nav className="nav relative" aria-label="Sections" ref={nav}>
+          {LINKS.map(([id, text, cls]) => (
+            <a key={id} href={'#' + id} data-id={id} className={cls} aria-current={active === id ? 'true' : 'false'} onClick={(e) => go(e, id)}>{text}</a>
+          ))}
+          <span className="nav-ink" ref={ink} aria-hidden="true" />
+        </nav>
+        <ThemeToggle />
+      </div>
       {/* the résumé is one click away from anywhere on the page; it opens the PDF in a new tab */}
       <a className="cv" href={import.meta.env.BASE_URL + person.resume} target="_blank" rel="noopener" data-cursor="open">Résumé <span className="arr" aria-hidden="true">↗</span></a>
       <div className="readout" aria-hidden="true"><span>x <b ref={rx}>0</b></span><span>y <b ref={ry}>0</b></span></div>

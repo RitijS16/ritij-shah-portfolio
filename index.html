@@ -8,6 +8,16 @@
     <link rel="canonical" href="https://ritij-shah-portfolio.vercel.app/" />
     <meta name="theme-color" content="#e7e9ec" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)" />
+    <!-- Apply a saved light/dark choice before the first paint, so the page never flashes the other theme. ThemeToggle.jsx saves it. -->
+    <script>
+      try {
+        var t = localStorage.getItem('theme')
+        if (t === 'light' || t === 'dark') {
+          document.documentElement.setAttribute('data-theme', t)
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = t === 'dark' ? '#121418' : '#e7e9ec' })
+        }
+      } catch (e) {}
+    </script>
     <!-- Link previews (LinkedIn, WhatsApp, Slack, X). Scrapers need absolute URLs; update them if the site moves to its own domain. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Ritij Shah" />
